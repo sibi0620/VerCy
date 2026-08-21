@@ -1,0 +1,5 @@
+bin/
+build/
+.tool-versions
+.vscode/
+.idea/
