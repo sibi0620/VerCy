@@ -4,7 +4,7 @@
 
 ```
   ╔═══════════════════════════════════════════════╗
-  ║   vmanager — Polyglot Toolchain Version Mgr   ║
+  ║   vercy — Polyglot Toolchain Version Mgr      ║
   ║   v1.0.0  •  C99/POSIX  •  Sub-ms switching   ║
   ╚═══════════════════════════════════════════════╝
 ```
@@ -41,8 +41,8 @@ sudo pacman -S base-devel curl libarchive ncurses cjson
 ### Build & Install
 
 ```bash
-git clone <repo-url> vmanager
-cd vmanager
+git clone <repo-url> VerCy
+cd VerCy
 chmod +x scripts/setup.sh
 ./scripts/setup.sh
 ```
@@ -52,29 +52,29 @@ Or manually:
 ```bash
 make
 make install
-export PATH="$HOME/.vmanager/shims:$HOME/.vmanager/bin:$PATH"
+export PATH="$HOME/.vercy/shims:$HOME/.vercy/bin:$PATH"
 ```
 
 ### Usage
 
 ```bash
 # Install a tool version
-vmanager install node 20.11.0
+vercy install node 20.11.0
 
 # Set the active version for current directory
-vmanager set node 20.11.0
+vercy set node 20.11.0
 
 # List installed tools and versions
-vmanager list
+vercy list
 
 # Launch interactive TUI dashboard
-vmanager tui
+vercy tui
 
 # AI-powered build error diagnosis
-make 2>&1 | vmanager ai diagnose
+make 2>&1 | vercy ai diagnose
 
 # AI-powered project scanning
-cd myproject && vmanager ai scan
+cd myproject && vercy ai scan
 ```
 
 ## 📁 Directory Structure
@@ -82,7 +82,7 @@ cd myproject && vmanager ai scan
 ```
 ~/.vmanager/
 ├── bin/
-│   ├── vmanager          # Main CLI binary
+│   ├── vercy             # Main CLI binary
 │   └── shim              # Lightweight proxy binary
 ├── shims/                # Symlinks → shim binary
 │   ├── node → ../bin/shim
@@ -105,11 +105,11 @@ cd myproject && vmanager ai scan
 
 ### Shim Architecture
 
-When you run `node app.js`, the shell finds `~/.vmanager/shims/node` in your PATH. This is a symlink to `~/.vmanager/bin/shim` — a tiny (<20KB) compiled C binary that:
+When you run `node app.js`, the shell finds `~/.vercy/shims/node` in your PATH. This is a symlink to `~/.vercy/bin/shim` — a tiny (<20KB) compiled C binary that:
 
 1. **Inspects `argv[0]`** → determines "node" was invoked
 2. **Walks CWD upward** → finds `.tool-versions` with `node 20.11.0`
-3. **Constructs the path** → `~/.vmanager/installs/node/20.11.0/bin/node`
+3. **Constructs the path** → `~/.vercy/installs/node/20.11.0/bin/node`
 4. **Calls `execve()`** → replaces itself with the real Node.js binary
 
 The shim never forks or spawns child processes. `execve()` atomically replaces the process image, so the calling shell sees the same PID, the same stdin/stdout/stderr, and the same exit code.
@@ -118,7 +118,7 @@ The shim never forks or spawns child processes. `execve()` atomically replaces t
 
 1. `.tool-versions` in current directory
 2. `.tool-versions` in parent directories (up to `/`)
-3. Global default in `~/.vmanager/config.json`
+3. Global default in `~/.vercy/config.json`
 4. System fallback (uses PATH, skipping shims dir)
 
 ## 🤖 AI Module
@@ -127,21 +127,21 @@ Configure the AI backend:
 
 ```bash
 # Use Ollama (local, default, no API key needed)
-export VMANAGER_AI_BACKEND=ollama
-export VMANAGER_AI_MODEL=llama3
+export VERCY_AI_BACKEND=ollama
+export VERCY_AI_MODEL=llama3
 
 # Use OpenAI (requires API key)
-export VMANAGER_AI_BACKEND=openai
-export VMANAGER_AI_KEY=sk-...
-export VMANAGER_AI_MODEL=gpt-4o-mini
+export VERCY_AI_BACKEND=openai
+export VERCY_AI_KEY=sk-...
+export VERCY_AI_MODEL=gpt-4o-mini
 
 # Use Remote Ollama (e.g., on another PC in your network)
-export VMANAGER_AI_BACKEND=ollama
-export VMANAGER_AI_MODEL=qwen2.5-coder:3b
-export VMANAGER_AI_ENDPOINT=http://192.168.1.100:11434/api/generate
+export VERCY_AI_BACKEND=ollama
+export VERCY_AI_MODEL=qwen2.5-coder:3b
+export VERCY_AI_ENDPOINT=http://192.168.1.100:11434/api/generate
 ```
 
-Or add to `~/.vmanager/config.json`:
+Or add to `~/.vercy/config.json`:
 
 ```json
 {
