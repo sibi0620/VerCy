@@ -1,4 +1,4 @@
-# vmanager — C-based Polyglot Toolchain Version Manager
+# vercy — C-based Polyglot Toolchain Version Manager
 
 > **Sub-millisecond** runtime/compiler switching for Node.js, Python, Go, Rust, and GCC — written in C99/POSIX, with an interactive TUI and AI-powered build diagnostics.
 
